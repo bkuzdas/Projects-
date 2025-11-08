@@ -1,0 +1,50 @@
+# ROS 2 workspace build artifacts
+robot_ws/build/
+robot_ws/install/
+robot_ws/log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ROS
+*.bag
+*.db3
+
+# Compiled
+*.o
+*.lo
+*.la
+*.so
+*.so.*
+*.dylib
+*.exe
+*.out
+*.app
+

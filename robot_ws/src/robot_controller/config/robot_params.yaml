@@ -1,0 +1,23 @@
+/**:
+  ros__parameters:
+    # Robot physical parameters
+    # Your robot: 3.5' long x 2' wide, 25 lbs, 4" ground clearance
+    # Wheels: 8" radius, 2" wide, 3 lbs each, 2'4" separation
+    wheel_separation: 0.7112   # Distance between left and right wheels (2'4" = 28" = 0.7112 meters)
+    wheel_radius: 0.2032       # Radius of the wheels (8" = 0.2032 meters)
+    
+    # Velocity limits (adjust based on your motor capabilities)
+    max_linear_velocity: 1.5   # Maximum forward/backward speed (m/s) - adjust for your motors
+    max_angular_velocity: 2.0  # Maximum turning speed (rad/s) - adjust for your motors
+    
+    # Control parameters
+    publish_rate: 50.0         # Hz - rate for publishing motor commands and odometry
+    cmd_vel_timeout: 0.5       # Seconds - stop motors if no cmd_vel received
+    
+    # Frame IDs
+    odom_frame: "odom"
+    base_frame: "base_link"
+    
+    # TF publishing
+    publish_tf: true
+

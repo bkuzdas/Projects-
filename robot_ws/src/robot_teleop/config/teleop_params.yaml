@@ -1,0 +1,17 @@
+teleop_keyboard:
+  ros__parameters:
+    linear_speed: 0.5        # m/s - default linear speed
+    angular_speed: 1.0       # rad/s - default angular speed
+    linear_step: 0.1         # m/s - speed adjustment step
+    angular_step: 0.2        # rad/s - speed adjustment step
+
+teleop_joy:
+  ros__parameters:
+    axis_linear: 1           # Joystick axis for forward/backward (typically left stick Y)
+    axis_angular: 0          # Joystick axis for turning (typically left stick X)
+    scale_linear: 1.0        # Scale factor for linear velocity
+    scale_angular: 2.0       # Scale factor for angular velocity
+    enable_button: 0         # Button that must be held to enable movement (button A/X)
+    enable_turbo_button: 1   # Button for turbo mode (button B/Circle)
+    scale_linear_turbo: 2.0  # Linear scale when turbo is active
+
