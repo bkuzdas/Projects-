@@ -13,10 +13,18 @@ This project provides a complete ROS 2 software stack for a ground-based robot w
 
 ## System Requirements
 
-- **OS**: Ubuntu 24.04 LTS
-- **ROS 2**: Humble Hawksbill or newer (Iron/Jazzy recommended for Ubuntu 24.04)
+### Onboard Computer (Robot)
+- **CPU**: Intel Core i7 (x86_64)
+- **RAM**: 8GB
+- **OS**: Ubuntu 22.04 LTS
+- **ROS 2**: Humble Hawksbill (recommended for Ubuntu 22.04)
+- **Interfaces**: USB (multiple ports), Serial (RS-232/485)
 - **Build System**: colcon
-- **Languages**: C++17, Python 3.12+
+- **Languages**: C++17, Python 3.10+
+
+### Development Machine (Optional)
+- **OS**: Ubuntu 22.04/24.04 or Windows with WSL2
+- **ROS 2**: Humble (22.04) or Jazzy (24.04)
 
 ## Project Structure
 
@@ -43,31 +51,42 @@ robot_ws/                          # ROS 2 workspace
 
 ## Installation
 
-### 1. Install ROS 2 (if not already installed)
+### 1. Install ROS 2 Humble (Ubuntu 22.04)
+
+**For your i7 onboard computer running Ubuntu 22.04:**
 
 ```bash
 # Add ROS 2 repository
-sudo apt update && sudo apt install software-properties-common
-sudo add-apt-repository universe
-sudo apt update && sudo apt install curl -y
+sudo apt update && sudo apt install software-properties-common curl -y
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 
-# Install ROS 2 (Jazzy for Ubuntu 24.04)
+# Install ROS 2 Humble (for Ubuntu 22.04)
 sudo apt update
 sudo apt upgrade
-sudo apt install ros-jazzy-desktop python3-colcon-common-extensions
+sudo apt install ros-humble-desktop python3-colcon-common-extensions -y
 
 # Install additional dependencies
-sudo apt install ros-jazzy-xacro ros-jazzy-joint-state-publisher-gui ros-jazzy-robot-state-publisher
+sudo apt install ros-humble-xacro ros-humble-joint-state-publisher-gui \
+                 ros-humble-robot-state-publisher ros-humble-serial-driver \
+                 python3-rosdep -y
+
+# Initialize rosdep
+sudo rosdep init
+rosdep update
 ```
 
 ### 2. Set up ROS 2 environment
 
 ```bash
-echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+# Set up ROS 2 Humble
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 source ~/.bashrc
+
+# Set up serial port permissions (required for sensors)
+sudo usermod -aG dialout $USER
+# Log out and back in for this to take effect
 ```
 
 ### 3. Clone and Build
